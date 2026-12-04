@@ -1,0 +1,16 @@
+---
+import { phones } from "../data/site";
+interface Props { class?: string; sep?: "line" | "dot"; }
+const { class: cls, sep = "line" } = Astro.props;
+---
+<ul class:list={["phones", `phones--${sep}`, cls]}>
+  {phones.map((p, i) => <li>{i > 0 && <span class="sep">{sep === "dot" ? "·" : ";"}</span>}<a href={`tel:${p.tel}`}>{p.show}</a></li>)}
+</ul>
+<style>
+  .phones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0; font-weight: 600; font-variant-numeric: normal; }
+  .phones a { text-decoration: none; display: inline-block; padding-block: 8px; }
+  .phones a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .phones--dot .sep { margin-inline: .6em; opacity: .6; }
+  .phones--line .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .phones--line li + li { border-left: 2px solid currentColor; margin-left: .9em; padding-left: .9em; }
+</style>

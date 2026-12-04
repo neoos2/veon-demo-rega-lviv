@@ -1,0 +1,42 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#E9E8E4" />
+    <link rel="icon" type="image/webp" href="img/cone.webp" />
+    <link rel="preload" href="fonts/FixelDisplay-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/FixelText-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:global>html, body { overflow-x: clip; }</style>
+    <style is:inline>
+      @font-face{font-family:"Fixel Display";font-weight:900;font-style:normal;font-display:swap;src:url(fonts/FixelDisplay-Black.woff2) format("woff2")}
+      @font-face{font-family:"Fixel Display";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/FixelDisplay-Bold.woff2) format("woff2")}
+      @font-face{font-family:"Fixel Text";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/FixelText-Regular.woff2) format("woff2")}
+      @font-face{font-family:"Fixel Text";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/FixelText-Medium.woff2) format("woff2")}
+      @font-face{font-family:"Fixel Text";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/FixelText-SemiBold.woff2) format("woff2")}
+    </style>
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+    <slot name="scripts" />
+  </body>
+</html>

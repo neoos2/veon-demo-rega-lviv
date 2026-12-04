@@ -1,0 +1,84 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { mainPhone } from "../data/site";
+interface Props { onHome?: boolean; }
+const { onHome = true } = Astro.props;
+const base = onHome ? "" : import.meta.env.BASE_URL;
+const links = [
+  { id: "levels", t: "Програми" },
+  { id: "trial", t: "Пробний урок" },
+  { id: "moto", t: "Мотошкола" },
+  { id: "contacts", t: "Контакти" },
+];
+---
+<header class="hdr" data-header data-rec="UX-R004,S-R004">
+  <div class="hdr__in">
+    <a class="hdr__logo" href={`${base}#top`} aria-label="REGA, школа водійської майстерності: на початок">
+      <img src="logo.webp" width="420" height="196" alt="REGA, школа водійської майстерності" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      {links.map((l) => <a href={`${base}#${l.id}`}>{l.t}</a>)}
+    </nav>
+    <a class="hdr__tel" href={`tel:${mainPhone.tel}`}>{mainPhone.show}</a>
+    <a class="btn btn--sm hdr__cta" href={`tel:${mainPhone.tel}`}>Записатися</a>
+    <details class="hdr__menu">
+      <summary><span class="visually-hidden">Меню</span><span class="burger" aria-hidden="true"></span></summary>
+      <div class="hdr__panel">
+        <nav aria-label="Розділи сторінки (меню)">
+          {links.map((l) => <a href={`${base}#${l.id}`}>{l.t}</a>)}
+        </nav>
+        <p class="hdr__soon">Незабаром</p>
+        <ul class="hdr__future">
+          <li><FutureLink note="Розділ у розробці">Про школу</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Автопарк</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Новини</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Відгуки</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">EN / PL</FutureLink></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>
+<script>
+  const h = document.querySelector<HTMLElement>("[data-header]");
+  const on = () => h?.classList.toggle("is-scrolled", window.scrollY > 8);
+  on(); addEventListener("scroll", on, { passive: true });
+  const d = document.querySelector<HTMLDetailsElement>(".hdr__menu");
+  d?.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest(".hdr__panel nav a")) d.open = false; });
+</script>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid transparent; transition: border-color 200ms var(--ease-out); }
+  .hdr.is-scrolled { border-bottom-color: var(--color-line); }
+  .hdr__in { height: var(--header-h); width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; display: flex; align-items: center; gap: 24px; }
+  .hdr__logo { display: block; margin-right: auto; border-radius: var(--radius); }
+  .hdr__logo img { height: 40px; width: auto; border-radius: 3px; }
+  .hdr__nav, .hdr__tel, .hdr__cta { display: none; }
+  .hdr__nav a { text-decoration: none; font-weight: 500; padding: 12px 4px; position: relative; }
+  .hdr__nav a::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 2px; background: var(--color-text); transform: scaleX(0); transform-origin: left; transition: transform 180ms var(--ease-out); }
+  .hdr__nav a:hover::after { transform: scaleX(1); }
+  .hdr__tel { white-space: nowrap; font-weight: 600; text-decoration: none; font-variant-numeric: normal; }
+  .hdr__menu summary { list-style: none; cursor: pointer; width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--color-text); border-radius: var(--radius); }
+  .hdr__menu summary::-webkit-details-marker { display: none; }
+  .burger, .burger::before, .burger::after { display: block; width: 20px; height: 2px; background: var(--color-text); content: ""; transition: transform 180ms var(--ease-out); }
+  .burger { position: relative; }
+  .burger::before { position: absolute; top: -6px; }
+  .burger::after { position: absolute; top: 6px; }
+  details[open] .burger { background: transparent; }
+  details[open] .burger::before { transform: translateY(6px) rotate(45deg); }
+  details[open] .burger::after { transform: translateY(-6px) rotate(-45deg); }
+  .hdr__panel { position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--color-bg); border-bottom: 1px solid var(--color-line); padding: 8px var(--space) 24px; max-height: calc(100dvh - var(--header-h) - var(--bar-h)); overflow: auto; }
+  .hdr__panel nav { display: grid; }
+  .hdr__panel nav a { white-space: nowrap; text-decoration: none; font-family: var(--font-display); font-weight: 900; font-size: 28px; padding: 12px 0; border-bottom: 1px solid var(--color-line); min-height: 56px; display: flex; align-items: center; }
+  .hdr__soon { margin: 20px 0 4px; color: var(--color-muted); font-size: var(--fs-small); }
+  .hdr__future { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .hdr__future :global(.future-link) { min-height: 44px; border-bottom: 1px dashed var(--color-muted); color: var(--color-muted); }
+  @media (min-width: 900px) {
+    .hdr__nav { display: flex; gap: 20px; }
+    .hdr__tel { display: block; }
+    .hdr__cta { display: inline-flex; }
+    .hdr__menu { display: none; }
+    .hdr__logo img { height: 46px; }
+    .hdr__logo { margin-right: 24px; }
+    .hdr__nav { margin-right: auto; }
+  }
+</style>

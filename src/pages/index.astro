@@ -1,0 +1,269 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import FutureLink from "../components/FutureLink.astro";
+import { starts, mainPhone, telegram, email, places, startPoints, socials } from "../data/site";
+import "../styles/site.css";
+
+const title = "Автошкола у Львові — Rega: курси водіння B і A, контраварійна підготовка";
+const description = "Школа водійської майстерності Rega: від першого посвідчення до Level 1–2 і Карпатського кільця. Авто і мото, 2 майданчики, 10 точок старту.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "DrivingSchool",
+  name: "Автошкола «Рега» (REGA Drivers & Bikers School)",
+  description,
+  telephone: ["+380984441240", "+380979568617", "+380322902606"],
+  email,
+  address: [
+    { "@type": "PostalAddress", streetAddress: "вул. Стрийська, 199", addressLocality: "Львів", postalCode: "79031", addressCountry: "UA" },
+    { "@type": "PostalAddress", streetAddress: "вул. Єрошенка, 28", addressLocality: "Львів", postalCode: "79039", addressCountry: "UA" },
+  ],
+  sameAs: socials.map((s) => s.url),
+};
+const mapUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+
+  <Section id="hero" class="hero" rec="UX-R001,SE-R001,GA-R001,GA-R002,W-R001,W-R004,MA-R001,MA-R002">
+    <div class="container">
+      <h1 class="hero__h">Автошкола водійської майстерності у Львові</h1>
+      <div class="hero__grid">
+        <div class="hero__txt">
+          <p class="lead">Авто і мото, від першого посвідчення до контраварійної підготовки. 2 майданчики, 10 точок старту у Львові</p>
+          <div class="actions">
+            <a class="btn" href={`tel:${mainPhone.tel}`}>Записатися на пробний урок<span class="btn__arr" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href={telegram} target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+        <figure class="hero__photo">
+          <img src="img/hero.webp" width="1010" height="380" fetchpriority="high" decoding="async" alt="Чорний навчальний Seat з лівреєю REGA safety driving на засніженій трасі" />
+        </figure>
+      </div>
+      <nav class="track" aria-label="Оберіть свій старт">
+        <div class="track__fill" aria-hidden="true"></div>
+        <ol>
+          {starts.map((s, i) => (
+            <li><a href="#levels" data-start={i}><span class="n" data-v={`0${i + 1}`} aria-hidden="true"></span><span class="lab"><span>{s.label}</span><span class="arr" aria-hidden="true">→</span></span></a></li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </Section>
+
+  <Section id="levels" class="sec" rec="UX-R006,W-R003" label="Звідки ви стартуєте">
+    <div class="container">
+      <div class="levels__head">
+        <h2>Звідки ви стартуєте</h2>
+        <p class="lead">Оберіть свій старт — побачите програми з тривалістю і наступний рівень.</p>
+      </div>
+      <div class="levels__grid" data-levels>
+        <div class="levels__marker" aria-hidden="true"></div>
+        {starts.map((s, i) => (
+          <article class:list={["start", i === 0 && "is-active"]}>
+            <h3 class="start__h">
+              <button class="start__btn" type="button" id={`start-${s.id}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`panel-${s.id}`}>
+                <span class="n" data-v={`0${i + 1}`} aria-hidden="true"></span>
+                <span>{s.label}</span>
+                <span class="chev" aria-hidden="true"></span>
+                <span class="arr" aria-hidden="true">→</span>
+              </button>
+            </h3>
+            <div class="start__panel" id={`panel-${s.id}`} role="region" aria-labelledby={`start-${s.id}`}>
+              <div class="start__inner">
+                <p class="start__lead">{s.lead}</p>
+                <ul class="progs" data-reveal>
+                  {s.programs.map((p, k) => (
+                    <li class="prog" style={`--i:${k}`}>
+                      <div class="prog__h">{p.hours}<small>{p.unit}</small></div>
+                      <div class="prog__t">
+                        <h4>{p.name}</h4>
+                        <p class="small muted">{p.format}</p>
+                      </div>
+                      <div class="prog__go"><FutureLink note="Розділ у розробці">Програма<span aria-hidden="true">→</span></FutureLink></div>
+                    </li>
+                  ))}
+                </ul>
+                <p class="next"><span class="muted">Наступний рівень</span><span class="arr" aria-hidden="true">→</span><span>{s.next}</span></p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="trial" class="sec sec--accent on-accent" rec="W-R002,S-R004" label="Безкоштовний пробний урок">
+    <div class="container trial__grid">
+      <div class="trial__txt">
+        <h2>Безкоштовний пробний урок</h2>
+        <p class="lead">На спеціально обладнаному майданчику за допомогою ряду нескладних вправ фахівці допоможуть визначити ваш рівень керування, сильні й слабкі сторони та запропонують індивідуальну програму.</p>
+        <p class="trial__note">Пробний урок — тільки за попереднім записом. Запис діє і на пробний урок, і на навчання. Через завантаженість інструкторів час очікування — орієнтовно тиждень–півтора. Школа працює з понеділка по суботу (включно).</p>
+        <div class="actions">
+          <a class="btn btn--ink" href={`tel:${mainPhone.tel}`}>{mainPhone.show}<span class="btn__arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={telegram} target="_blank" rel="noopener">Записатися в Telegram</a>
+        </div>
+      </div>
+      <figure class="trial__photo">
+        <img src="img/trial.webp" width="660" height="400" loading="lazy" decoding="async" alt="Інструктор і учень біля білого навчального авто REGA на майданчику школи" />
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="founder" class="sec sec--dark on-dark" label="Автоспортивне коріння">
+    <div class="container founder__grid">
+      <div class="founder__year n" data-v="2005" aria-hidden="true"></div>
+      <div class="founder__txt">
+        <h2>Учасники чемпіонату України з авторалі, призери України</h2>
+        <p class="lead">Команда Тараса Реги виступає на трасах чемпіонату. Звідси в школі «верхні» рівні.</p>
+        <p>Засновник — магістр олімпійського та професійного спорту (2002). Автоспортивний досвід і власна база лягли в багаторівневу систему навчання: від початкового до рівня водія-професіонала.</p>
+      </div>
+      <figure class="founder__photo">
+        <img src="img/founder.webp" width="660" height="400" loading="lazy" decoding="async" alt="Жовтий спорткар проходить трасу з конусів на майданчику школи" />
+      </figure>
+      <div class="founder__up" data-reveal>
+        <div class="up" style="--i:0"><b>4,5<small>год</small></b><span>Level 1 — контраварійна підготовка, 3 заняття</span></div>
+        <div class="up" style="--i:1"><b>4,5<small>год</small></b><span>Level 2 — для тих, хто завершив Level 1, 3 заняття</span></div>
+        <div class="up" style="--i:2"><b>2<small>год</small></b><span>Спортивні тренування в міні-групі</span></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="carpathian" class="sec" label="Карпатське кільце">
+    <div class="container">
+      <div class="carp__grid">
+        <div class="carp__txt">
+          <div class="carp__big">6<small>год</small></div>
+          <h2>Карпатське кільце</h2>
+          <p class="lead">Інтенсивне заняття-подорож на цілий день. Маршрут обираєте ви.</p>
+          <p>Може бути самостійною програмою для випускників класичних автошкіл або доповненням до «Початкового» чи «Основного» курсів. Суботні далекомагістральні заняття. Вартість розраховується індивідуально, залежно від маршруту.</p>
+          <div class="actions"><a class="btn" href={`tel:${mainPhone.tel}`}>Обрати маршрут<span class="btn__arr" aria-hidden="true">→</span></a></div>
+        </div>
+        <figure class="carp__photo" data-zoom>
+          <img src="img/carp.webp" width="650" height="252" loading="lazy" decoding="async" alt="Засніжена гірська траса Карпатського кільця із дорожнім знаком обмеження швидкості" />
+        </figure>
+      </div>
+      <div class="finish"><span>Фініш траси рівнів</span></div>
+    </div>
+  </Section>
+
+  <Section id="moto" class="sec sec--dark on-dark" label="Мотошкола">
+    <div class="container moto__grid">
+      <div class="moto__txt">
+        <h2>Мотошкола</h2>
+        <p class="lead">Від перших кіл до рівня впевненого професіонала: категорія A, міський трафік, джимхана.</p>
+        <ul class="mrows">
+          <li class="mrow"><b>10<small>год</small></b><div><h3>Початковий мотокурс</h3><p>5 занять по 2 год. Відкриття категорії A при наявності вищої категорії</p></div></li>
+          <li class="mrow"><b>2<small>год</small></b><div><h3>Moto city</h3><p>1 заняття в міському трафіку з радіозв’язком</p></div></li>
+          <li class="mrow"><b>4,5<small>год</small></b><div><h3>Професійний мотокурс</h3><p>3 заняття</p></div></li>
+          <li class="mrow"><b>18:00</b><div><h3>Мотосекція</h3><p>Групові тренування на базі джимхани, щовівторка і щочетверга</p></div></li>
+        </ul>
+        <div class="actions"><a class="btn" href={`tel:${mainPhone.tel}`}>Записатися<span class="btn__arr" aria-hidden="true">→</span></a><a class="btn btn--light" href={telegram} target="_blank" rel="noopener">Telegram</a></div>
+      </div>
+      <div class="moto__photos">
+        <img src="img/moto2.webp" width="1010" height="380" loading="lazy" decoding="async" alt="Група мотоциклістів на майданчику школи біля арени" />
+        <p>Джимхана — фігурне керування мотоциклом з елементами мото слалому. Тренер фіксує час проходження траси кожним учасником за допомогою системи телеметрії. У школі 11 мотоциклів.</p>
+        <img src="img/moto.webp" width="660" height="260" loading="lazy" decoding="async" alt="Мотоцикл у нахилі на трасі з конусів під час тренування з джимхани" />
+      </div>
+    </div>
+  </Section>
+
+  <Section id="places" class="sec" label="Де починається практика">
+    <div class="container">
+      <div class="places__head">
+        <h2>Де починається практика</h2>
+        <p class="lead">Два тренувальні майданчики і десять точок старту у Львові.</p>
+      </div>
+      <div class="places__grid">
+        <div>
+          {places.map((p) => (
+            <div class="addr">
+              <h3>{p.street}</h3>
+              <p class="small muted">Тренувальний майданчик {p.n}, {p.zip}, м. Львів{p.note && `, ${p.note}`}</p>
+              <a href={mapUrl(p.map)} target="_blank" rel="noopener">Відкрити на карті<span aria-hidden="true">→</span></a>
+            </div>
+          ))}
+        </div>
+        <div>
+          <p class="pts-h">Точки старту практики</p>
+          <ul class="pts" data-reveal>
+            {startPoints.map((p, i) => <li style={`--i:${i}`}>{p}</li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="fleet">
+        <div class="fleet__nums">
+          <div><b>19</b><span>навчальних авто, АКПП і МКПП</span></div>
+          <div><b>11</b><span>мотоциклів</span></div>
+        </div>
+        <p>Якщо ви навчаєтеся на власному авто, співробітники школи допоможуть транспортувати його на майданчик і забезпечать місце для парковки.</p>
+        <img class="fleet__img" src="img/fleet.webp" width="1010" height="380" loading="lazy" decoding="async" alt="Ряд навчальних авто школи REGA з лівреєю на майданчику" />
+      </div>
+    </div>
+  </Section>
+
+  <Section id="business" class="sec--white" label="Компаніям і в подарунок">
+    <div class="container biz__a-wrap" style="padding-block: var(--sec) 0">
+      <div class="biz__head"><h2>Компаніям і в подарунок</h2></div>
+      <div class="biz__a">
+        <div class="biz__txt">
+          <h3>Для компаній — Defensive driving і тестування кандидатів у водії</h3>
+          <p>Навчання за концепцією безпечного водіння — для підприємств, які хочуть знизити аварійність. Вартість розраховується індивідуально, залежить від програми та місця проведення.</p>
+          <ul class="biz__list">
+            <li>Зниження аварійності на підприємстві</li>
+            <li>Зменшення витрат на утримання автопарку</li>
+            <li>Економія споживання палива</li>
+            <li>Навчання у форматі тимбілдингу</li>
+            <li>Тестування потенційних працівників перед прийомом на роботу</li>
+          </ul>
+          <div class="actions"><a class="btn" href={`tel:${mainPhone.tel}`}>Обговорити навчання<span class="btn__arr" aria-hidden="true">→</span></a><a class="btn btn--ghost" href={telegram} target="_blank" rel="noopener">Telegram</a></div>
+        </div>
+        <figure class="biz__img"><img src="img/corp.webp" width="1010" height="380" loading="lazy" decoding="async" alt="Команда REGA у футболках з логотипом школи розставляє конуси на майданчику" /></figure>
+      </div>
+    </div>
+    <div class="sec--band" style="margin-top: 72px; background: var(--color-bg); padding-block: 72px;">
+      <div class="container biz__b">
+        <div class="gift">
+          <img src="img/cone.webp" width="114" height="152" loading="lazy" alt="Конус-маскот REGA в окулярах" />
+          <h3 style="font: 900 clamp(32px,4.5vw,56px)/1 var(--font-display); letter-spacing:-.02em">Подарункові абонементи</h3>
+        </div>
+        <div class="biz__txt">
+          <p class="lead">Подаруйте близьким водійську майстерність.</p>
+          <p>Щоб замовити подарунковий абонемент, зателефонуйте або напишіть у Telegram.</p>
+          <div class="actions"><a class="btn" href={`tel:${mainPhone.tel}`}>{mainPhone.show}<span class="btn__arr" aria-hidden="true">→</span></a><a class="btn btn--ghost" href={telegram} target="_blank" rel="noopener">Telegram</a></div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="sec sec--white" rec="UX-R003" label="Контакти">
+    <div class="container">
+      <h2>Контакти</h2>
+      <div class="ct__grid">
+        <div>
+          <ul class="ct__phones" aria-label="Телефони">
+            {["+380984441240|098 444 12 40", "+380979568617|097 956 86 17", "+380322902606|032 290 26 06"].map((x, i) => { const [t, s] = x.split("|"); return <li>{i > 0 && <span class="visually-hidden">; </span>}<a href={`tel:${t}`}>{s}</a></li>; })}
+          </ul>
+          <div class="actions ct__cta">
+            <a class="btn" href={`tel:${mainPhone.tel}`}>Записатися на пробний урок<span class="btn__arr" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href={telegram} target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+        <div class="ct__info">
+          <div><h3>E-mail</h3><ul><li><a href={`mailto:${email}`}>{email}</a></li></ul></div>
+          <div><h3>Години роботи</h3><ul><li>Адміністрація: пн–пт 9:30–18:30, сб 9:30–14:00, нд вихідний</li><li>Тренерський склад: пн–пт 7:00–20:00, сб 7:00–16:00, нд за домовленістю</li></ul></div>
+          <div><h3>Майданчики</h3><ul>{places.map((p) => <li>{p.zip}, м. Львів, {p.street}{p.note && ` (${p.note})`}</li>)}</ul></div>
+          <div><h3>Соцмережі</h3><ul class="ct__soc">{socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul></div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+  <script>import "../scripts/levels.ts";</script>
+</Base>
